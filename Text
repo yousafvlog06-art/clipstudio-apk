@@ -1,0 +1,8 @@
+clipstudio-apk/
+├── www/
+│   └── index.html          <-- آپ کا پچھلا مکمل کوڈ یہاں آئے گا
+├── package.json
+├── capacitor.config.json
+└── .github/
+    └── workflows/
+        └── build-apk.yml
