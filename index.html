@@ -433,20 +433,6 @@ $('#showT').onclick = () => {
   }
 };
   
-
-function setupAudio() {
-  if (!audio) {
-    audio = new (window.AudioContext || window.webkitAudioContext)();
-    dest = audio.createMediaStreamDestination();
-    const src = audio.createMediaElementSource(v);
-    src.connect(dest);
-    src.connect(audio.destination);
-  }
-  return audio.state === 'suspended' ? audio.resume() : Promise.resolve();
-}
-
-function seekTo(sec) {
-  if (Math.abs(v.currentTime - sec) <= 0.05) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const done = () => { clean(); resolve(); };
     const fail = () => { clean(); reject(new Error('Seek failed')); };
