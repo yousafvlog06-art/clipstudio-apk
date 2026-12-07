@@ -420,33 +420,19 @@ v.onloadedmetadata = () => {
   if (+$('len').value > v.duration) $('len').value = Math.max(1, Math.floor(v.duration));
 };
 
-$('showYt').onclick = () => {
+$('#showT').onclick = () => {
   const url = v.value.trim();
-if (!url) {
-  alert('कृपया एक YouTube लिंक दर्ज करें।');
-  return;
-}
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+  const match = url.match(regExp);
 
-fetch('http://localhost:3000/api/process-video', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({ url })
-})
-  .then((res) => res.json())
-  .then((data) => {
-    console.log('प्रोसेसिंग रिस्पॉन्स:', data);
-    alert('वीडियो प्रोसेसिंग के लिए भेज दिया गया है।');
-  })
-  .catch((err) => {
-    console.error('एरर:', err);
-    alert('वीडियो भेजने में समस्या आई।');
-  });
-  
-  if (!m) return say('Please enter a valid YouTube link');
-  $('yt').innerHTML = `<iframe width="100%" height="190" style="border:0;border-radius:10px;margin-top:10px" allowfullscreen src="https://www.youtube.com/embed/${m[1]}"></iframe>`;
+  if (match && match[2].length === 11) {
+    const embedUrl = `https://www.youtube.com/embed/${match[2]}`;
+    $('#yt').innerHTML = `<iframe width="100%" height="190" style="border:0;border-radius:10px;margin-top:10px" src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`;
+  } else {
+    alert('कृपया सही YouTube लिंक दर्ज करें।');
+  }
 };
+  
 
 function setupAudio() {
   if (!audio) {
