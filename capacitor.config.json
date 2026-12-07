@@ -1,7 +1,7 @@
 {
   "appId": "com.arabicmadeeasy.clipstudio",
   "appName": "ClipStudio Pro",
-  "webDir": "www",
+  "webDir": "public",
   "server": {
     "androidScheme": "https"
   }
