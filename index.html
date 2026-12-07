@@ -421,7 +421,29 @@ v.onloadedmetadata = () => {
 };
 
 $('showYt').onclick = () => {
-  const m = $('link').value.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/);
+  const url = v.value.trim();
+if (!url) {
+  alert('कृपया एक YouTube लिंक दर्ज करें।');
+  return;
+}
+
+fetch('http://localhost:3000/api/process-video', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ url })
+})
+  .then((res) => res.json())
+  .then((data) => {
+    console.log('प्रोसेसिंग रिस्पॉन्स:', data);
+    alert('वीडियो प्रोसेसिंग के लिए भेज दिया गया है।');
+  })
+  .catch((err) => {
+    console.error('एरर:', err);
+    alert('वीडियो भेजने में समस्या आई।');
+  });
+  
   if (!m) return say('Please enter a valid YouTube link');
   $('yt').innerHTML = `<iframe width="100%" height="190" style="border:0;border-radius:10px;margin-top:10px" allowfullscreen src="https://www.youtube.com/embed/${m[1]}"></iframe>`;
 };
